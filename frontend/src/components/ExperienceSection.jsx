@@ -65,7 +65,7 @@ function ExperienceItem({ item, index }) {
         visible
           ? "opacity-100 translate-x-0"
           : "opacity-0 -translate-x-6"
-      }`}
+      } p-7 md:p-10`}
       style={{
         transitionDelay: `${index * 120}ms`,
       }}

@@ -70,7 +70,7 @@ export default function AboutSection({ onOpenContact }) {
   ];
 
   return (
-    <section id="about" className=" max-w-7xl mx-auto px-6 py-20">
+    <section id="about" className=" max-w-7xl mx-auto  p-7 md:p-10">
 
       {/* About Intro */}
       <div className="space-y-8">
