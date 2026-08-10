@@ -1,6 +1,8 @@
-
+import axios from "axios";
 import React, { useState } from "react";
 import { Mail, MapPin, Send, CheckCircle2 } from "lucide-react";
+import API from "../../api/api";
+import toast from "react-hot-toast";
 
 const CONTACT_INFO = [
   {
@@ -56,28 +58,41 @@ export default function ContactSection() {
     }));
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+ const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    if (!form.name || !form.email || !form.message) return;
+  if (!form.name || !form.email || !form.subject || !form.message) {
+     toast.error("Please fill in all fields.");
+     return;
+  }
 
-    setStatus("submitting");
+  setStatus("submitting");
 
-    setTimeout(() => {
-      setStatus("success");
+  try {
+    const response = await axios.post(
+      `${API}/api/email/send`,
+      {
+        name: form.name,
+        email: form.email,
+        subject: form.subject,
+        message: form.message,
+      }
+    );
 
-      setTimeout(() => {
+     if (response.data.success) {
+        toast.success("Message sent successfully!");
+        setForm({   name: "", email: "",  subject: "",   message: "", });
         setStatus("idle");
+      }
 
-        setForm({
-          name: "",
-          email: "",
-          subject: "",
-          message: "",
-        });
-      }, 2400);
-    }, 1200);
-  };
+  } catch (error) {
+    console.error("Email error:", error);
+    toast.error("Failed to send message. Please try again.");
+    setStatus("idle");
+
+    alert("Failed to send message. Please try again.");
+  }
+};
 
   return (
     <section
