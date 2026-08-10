@@ -6,7 +6,12 @@ const emailRoutes = require("./router/emailRoutes");
 
 const app = express();
 
-app.use(cors());
+const allowedOrigins = [
+  process.env.DEV_URL,
+  process.env.PROD_URL,
+];
+
+app.use(cors({origin: allowedOrigins,credentials: true,}));
 app.use(express.json());
 
 app.use("/api/email", emailRoutes);
